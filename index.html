@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PraktikumSubmit - Kumpulkan Tugas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 PraktikumSubmit</h1>
+            <p>Sistem Pengumpulan Tugas Praktikum</p>
+        </header>
+
+        <!-- Navigasi -->
+        <nav>
+            <button onclick="showForm()" class="active">📝 Kumpulkan Tugas</button>
+            <button onclick="showList()">📋 Daftar Tugas</button>
+        </nav>
+
+        <!-- Form Pengumpulan -->
+        <section id="formSection">
+            <h2>Form Pengumpulan Tugas</h2>
+            <div id="message"></div>
+            
+            <form id="taskForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>NIM:</label>
+                    <input type="text" id="nim" required placeholder="Contoh: 24001">
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" id="name" required placeholder="Nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label>Kelas:</label>
+                    <input type="text" id="class" required placeholder="Contoh: A">
+                </div>
+
+                <div class="form-group">
+                    <label>Mata Kuliah:</label>
+                    <select id="course" required>
+                        <option value="">Pilih Mata Kuliah</option>
+                        <option value="Cloud Computing">Cloud Computing</option>
+                        <option value="Database Systems">Database Systems</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Network Security">Network Security</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>File Tugas (PDF, DOCX, ZIP, RAR):</label>
+                    <input type="file" id="file" accept=".pdf,.docx,.zip,.rar" required>
+                    <small>Maksimal 10MB</small>
+                </div>
+
+                <button type="submit">Submit Tugas</button>
+            </form>
+        </section>
+
+        <!-- Daftar Tugas -->
+        <section id="listSection" style="display:none;">
+            <h2>📋 Daftar Pengumpulan Tugas</h2>
+            <div id="taskList">
+                <p>Loading...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
